@@ -403,10 +403,11 @@ modded class SCR_EditorManagerEntity
 	}
 
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	override protected void ToggleServer(bool open)
+	override protected void ToggleServer(bool open, bool restoreCamera)
 	{
 		if (open && Replication.IsServer() && CanOpen())
 			CTA_SpectatorVoiceProxyComponent.StopForPlayer(GetPlayerID());
-		super.ToggleServer(open);
+		super.ToggleServer(open,restoreCamera);
 	}
 }
+	
